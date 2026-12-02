@@ -1,6 +1,6 @@
 # The Transcendental Thurston Theorem
 
-A formalisation of the manuscript ["The transcendental Thurston theorem"](docs/TheTranscendentalThurstonTheorem.pdf), by Bogdanov, Drach, Prochorov and Rempe. (The current version of the manuscript, which will appear on hexagonmath.org, is mostly AI-written, based on prompts by the authors. The introduction is written by the authors; Section 2 has been comprehensively revised.)
+A formalisation of the manuscript ["The transcendental Thurston theorem"](docs/TheTranscendentalThurstonTheorem.pdf), by Bogdanov, Drach, Prochorov and Rempe. (The current version of the manuscript, which is available on [Hexagon](https://hexagonmath.org/2612.00110v1), is mostly AI-written, based on prompts by the authors. The introduction is written by the authors; Section 2 has been comprehensively revised.)
 
 ## Abstract of the manuscript
 
@@ -20,5 +20,8 @@ We believe that the proof of a transcendental version of Thurston's theorem is a
 
 ## Status of the Lean formalisation
 
-The Lean formalisation is in progress and will appear here when ready.
+This is a formalisation of the main results of the paper, with the exception of the general (disconnected) case. More precisely, the public statements cover the marked and finite-type transcendental Thurston criteria and the meromorphic, entire and rational criteria. The formalisation is still **conditional**. More precisely, the existence statements take explicit classical surface geometry hypotheses, which are classical results that have not yet been formalised. In particular, we assume correctness of the classical results of Hubbard and Masur. The hypotheses for the general surface case are specifically stated in [ClassicalInputs.lean](Thurston/Challenge/ClassicalInputs.lean). The proof of Thurston rigidity (which is a classical result) is unconditional. [Challenge.lean](Challenge.lean) · 
 
+In the **spherical case**, a number of the classical analytic statements have been verified in Lean, so the inputs required for the genus 0 case, and in particular the meromorphic, entire and rational theorems, is considerably smaller. However, these results are still **conditional**. [ClassicalSphereInputs.lean](Thurston/Challenge/ClassicalSphereInputs.lean)
+
+Lean checked all public theorem declarations. The repository includes a GitHub Actions workflow that builds the code, compares the public statements with the solution and checks the exported proofs. [Solution.lean](Solution.lean) · [Verification](docs/VERIFICATION.md)

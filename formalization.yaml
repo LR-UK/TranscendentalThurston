@@ -1,0 +1,305 @@
+version: "v0.4"
+
+project:
+  name: "The transcendental Thurston theorem"
+  description: >-
+    A formalisation of the manuscript ["The transcendental Thurston theorem"](docs/TheTranscendentalThurstonTheorem.pdf), by Bogdanov, Drach, Prochorov and Rempe. (The current version of the manuscript, which is available on Hexagon math, is mostly AI-written, based on prompts by the authors. The introduction is written by the authors; Section 2 has been comprehensively revised.) Thurston's criterion characterises which topological dynamical systems
+    admit a holomorphic realisation. 
+    This is a formalisation of the main results of the paper, with the exception of the general (disconnected) case. More precisely, the public statements cover the marked and finite-type transcendental Thurston criteria and the meromorphic, entire and rational criteria. The formalisation is still conditional. More precisely, the existence statements take explicit classical surface geometry hypotheses, which are classical results that have not yet been formalised. In particular, we assume correctness of the classical results of Hubbard and Masur. The hypotheses for the general surface case are specifically stated in [ClassicalInputs.lean](Thurston/Challenge/ClassicalInputs.lean). The proof of Thurston rigidity (which is a classical result) is unconditional. [Challenge.lean](Challenge.lean)· 
+    
+    In the spherical case, a number of the classical analytic statements have been verified in Lean, so the inputs required for the genus 0 case, and in particular the meromorphic, entire and rational theorems, is considerably smaller. However, these results are still conditional.
+  authors:
+    - name: "Lasse Rempe"
+      orcid: "0000-0001-8032-8580"
+  responsible_maintainers:
+    - name: "Lasse Rempe"
+      orcid: "0000-0001-8032-8580"
+
+classification:
+  arxiv: ["math.CV", "math.DS"]
+  msc2020: ["37F10", "30D05", "30F60"]
+
+sources:
+  - title: "The transcendental Thurston theorem"
+    authors: ["Konstantin Bogdanov", "Kostiantyn Drach", "Nikolai Prochorov", "Lasse Rempe"]
+    id: "https://hexagonmath.org/2612.00110v1"
+    type: "paper"
+    location: "docs/TheTranscendentalThurstonTheorem.pdf"
+    relationship: "formalizes"
+    note: >-
+      The manuscript records how AI contributed to the draft and which
+      sections the authors revised. The supplied PDF has SHA-256 b12e314ad24104db1bdca443059de337cb1756e4048c6a14289ba6efead81aaf.
+
+  - title: "The Thurston algorithm for general entire maps on the complex plane: Existence and uniqueness"
+    authors: ["Sebastian van Strien"]
+    id: "https://arxiv.org/abs/2611.27925v1"
+    type: "preprint"
+    location: "Theorems A and B"
+    relationship: "independently-proves"
+    note: "The entire-map criterion and affine rigidity. The Lean proof uses the reduction in Section 10 of the main manuscript."
+  - title: "Quasiconformal Teichmüller Theory"
+    authors: ["Frederick P. Gardiner", "Nikola Lakic"]
+    id: "https://doi.org/10.1090/surv/076"
+    type: "book"
+    location: "§2.3, §§11.2 and 11.4–11.5, and §§12.2–12.7"
+    relationship: "background"
+    note: "Primary reference for extremal length, the Jenkins–Strebel cylinder, measured foliations, and the heights and area identities."
+  - title: "Families of Riemann Surfaces and Weil-Petersson Geometry"
+    authors: ["Scott A. Wolpert"]
+    id: "https://doi.org/10.1090/cbms/113"
+    type: "book"
+    location: "§§1.4–1.7, 2.4, 3.1, and 4.1"
+    relationship: "background"
+    note: "Primary reference for the bound on disjoint curve classes, collars, plumbing, and marked stable degeneration."
+  - title: "The Weil-Petersson metric geometry"
+    authors: ["Scott A. Wolpert"]
+    id: "https://arxiv.org/abs/0801.0175v1"
+    type: "preprint"
+    location: "§2, Theorems 3–4 and the compact-quotient discussion"
+    relationship: "background"
+    note: "Fenchel–Nielsen coordinates and the topology and compact quotient of augmented Teichmüller space."
+  - title: "Geometry of the Weil-Petersson completion of Teichmüller space"
+    authors: ["Scott A. Wolpert"]
+    id: "https://arxiv.org/abs/math/0502528v1"
+    type: "paper"
+    location: "§3, especially Proposition 1"
+    relationship: "background"
+    note: "Local plumbing and families preserving cusp coordinates. The precise compact-cover and placement hypotheses are given in ClassicalInputs.lean."
+  - title: "The heights theorem for quadratic differentials on Riemann surfaces"
+    authors: ["Albert Marden", "Kurt Strebel"]
+    id: "https://doi.org/10.1007/BF02392377"
+    type: "paper"
+    location: "§§1.2, 1.4, and 2.1–2.2, Lemma 2.9 and its following remark, and Lemma 5.2.2"
+    relationship: "background"
+    note: "Flat geodesics, height infima, and the reciprocal modulus relation for the extremal cylinder."
+  - title: "Length spectra and degeneration of flat metrics"
+    authors: ["Moon Duchin", "Christopher J. Leininger", "Kasra Rafi"]
+    id: "https://doi.org/10.1007/s00222-010-0262-y"
+    type: "paper"
+    location: "§§2.4–2.5, Lemma 7 and Remark 8 in arXiv:0907.2082v1, and published Proposition 33"
+    relationship: "background"
+    note: "Completing the punctured cover, marked flat geodesics, the intersection construction, and the length comparison."
+  - title: "Quadratic differentials and foliations"
+    authors: ["John Hubbard", "Howard Masur"]
+    id: "https://doi.org/10.1007/BF02395062"
+    type: "paper"
+    location: "Chapter I, §2, Main Theorem, and Chapter IV, §8"
+    relationship: "background"
+    note: "The correspondence between measured foliations and quadratic differentials on closed surfaces."
+  - title: "Teichmüller spaces and bounded symmetric domains do not mix isometrically"
+    authors: ["Stergios M. Antonakoudis"]
+    id: "https://doi.org/10.1007/s00039-017-0404-0"
+    type: "paper"
+    location: "Theorem 2.1"
+    relationship: "background"
+    note: "The finite-type version of Hubbard–Masur, including punctures and the area interpretation of extremal length."
+  - title: "The asymptotic geometry of Teichmüller space"
+    authors: ["Steven P. Kerckhoff"]
+    id: "https://doi.org/10.1016/0040-9383(80)90029-4"
+    type: "paper"
+    location: "§3, proof of Theorem 4, p. 36"
+    relationship: "background"
+    note: "Reciprocal extremal length and annulus modulus for a simple closed curve."
+  - title: "Unification of extremal length geometry on Teichmüller space via intersection number"
+    authors: ["Hideki Miyachi"]
+    id: "https://arxiv.org/abs/1210.3431v2"
+    type: "paper"
+    location: "§§2.2–2.4, equations (2.2), (2.4), and (2.6)–(2.9)"
+    relationship: "background"
+    note: "Weighted-curve coordinates, density, and the intersection and extremal-length comparisons."
+  - title: "Curves on 2-manifolds and isotopies"
+    authors: ["David B. A. Epstein"]
+    id: "https://doi.org/10.1007/BF02392203"
+    type: "paper"
+    location: "§2 and Appendix A.2–A.4"
+    relationship: "background"
+    note: "The passage from free homotopy to isotopy for essential simple curves, and surface isotopy constructions reviewed for the rational case."
+  - title: "A synopsis of the Dirichlet principle for measured foliations"
+    authors: ["Frederick P. Gardiner", "Nikola Lakic"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B17/pdf/B17_004.pdf"
+    type: "paper"
+    location: "pp. 55–56"
+    relationship: "background"
+    note: "Reviewed for the finite-analytic-type formulation of Hubbard–Masur."
+  - title: "The irreducibility of the space of curves of given genus"
+    authors: ["Pierre Deligne", "David Mumford"]
+    id: "https://www.numdam.org/item/PMIHES_1969__36__75_0/"
+    type: "paper"
+    relationship: "background"
+    note: "Reviewed for the relation between algebraic stable reduction and analytic stable compactness."
+  - title: "An analytic construction of the Deligne–Mumford compactification of the moduli space of curves"
+    authors: ["John H. Hubbard", "Sarah Koch"]
+    id: "https://arxiv.org/abs/1301.0062"
+    type: "paper"
+    location: "§§5 and 7–9, and Theorems 9.11 and 10.1"
+    relationship: "background"
+    note: "Parallel analytic reference reviewed for the marked degeneration and plumbing data."
+  - title: "Asymptotics of the Teichmüller harmonic map flow"
+    authors: ["Melanie Rupflin", "Peter M. Topping", "Miaomiao Zhu"]
+    id: "https://arxiv.org/abs/1209.3783"
+    type: "paper"
+    location: "Appendix A, Proposition A.2, Lemma A.4, Proposition A.6, and Lemma A.7"
+    relationship: "background"
+    note: "Reviewed for smooth convergence of thick parts and quantitative collar and cusp coordinates."
+  - title: "Moduli spaces of Riemann surfaces at Tsinghua"
+    authors: ["Eduard Looijenga"]
+    id: "https://webspace.science.uu.nl/~looij101/tsinghua.pdf"
+    type: "lecture notes"
+    location: "Theorem 9.13, pp. 61–62, and the compactness discussion on p. 64"
+    relationship: "background"
+    note: "Parallel analytic construction reviewed for the stable family and compact moduli."
+  - title: "Teichmüller Theory and Applications to Geometry, Topology, and Dynamics, Volume 1"
+    authors: ["John H. Hubbard"]
+    id: "https://matrixeditions.com/TeichVol1TOC.html"
+    type: "book"
+    location: "§§3.2, 3.6, 3.8, 7.3, and 7.6"
+    relationship: "background"
+    note: "Reviewed for annulus uniformization, pants, collars, Mumford compactness, and Fenchel–Nielsen coordinates."
+  - title: "Quadratic Differentials"
+    authors: ["Kurt Strebel"]
+    id: "https://doi.org/10.1007/978-3-662-02414-0"
+    type: "book"
+    location: "Chapter V, §§14–18, and Chapter VII"
+    relationship: "background"
+    note: "Textbook account reviewed for flat geodesics, minimum length, and heights."
+  - title: "A characterization of short curves of a Teichmüller geodesic"
+    authors: ["Kasra Rafi"]
+    id: "https://msp.org/gt/2005/9-1/gt-v9-n1-p05-p.pdf"
+    type: "paper"
+    location: "Theorems 3.1 and 3.3"
+    relationship: "background"
+    note: "Reviewed for geodesic representatives in the completed flat cover and the cone-angle count."
+  - title: "Les feuilletages mesurés (suite)"
+    authors: ["Albert Fathi"]
+    id: "https://www.numdam.org/item/AST_1979__66-67__93_0/"
+    type: "book chapter"
+    location: "Exposé 6, §V.1, pp. 109–110"
+    relationship: "background"
+    note: "Finite separating curve coordinates reviewed during the dimension reduction."
+  - title: "La théorie de Thurston sur les surfaces à bord"
+    authors: ["François Laudenbach"]
+    id: "https://www.numdam.org/item/AST_1979__66-67__209_0/"
+    type: "book chapter"
+    location: "Exposé 11, §I, pp. 209–211"
+    relationship: "background"
+    note: "Reviewed for the measured-foliation model with boundary cycles."
+  - title: "A Primer on Mapping Class Groups"
+    authors: ["Benson Farb", "Dan Margalit"]
+    id: "https://doi.org/10.23943/princeton/9780691147949.001.0001"
+    type: "book"
+    location: "Proposition 1.7, Corollary 1.9, and Theorems 1.13 and 4.9"
+    relationship: "background"
+    note: "Reviewed for minimal position of curves and for possible smoothing and Dehn-twist routes in the rational case."
+  - title: "Curve shortening flow on Riemann surfaces with conical singularities"
+    authors: ["Nikolaos Roidos", "Andreas Savas-Halilaj"]
+    id: "https://doi.org/10.1007/s00208-024-02813-z"
+    type: "paper"
+    location: "Theorem 3.2"
+    relationship: "background"
+    note: "Reviewed for the conical Gauss–Bonnet formula while checking the boundary winding argument."
+
+status:
+  scope: >-
+    The public challenge covers the connected marked existence and rigidity
+    statements, the corresponding existence criterion with the singular
+    orbit marking, their versions for the Riemann sphere, and the
+    meromorphic, entire and rational criteria.
+    Lean checked the solution for all public theorem declarations. The proof
+    audit lists only the standard axioms allowed by the comparison workflow.
+
+related_formalizations:
+  - title: "Mathlib"
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    relationship: "builds-on"
+    note: "Lean mathematical foundations, pinned in lake-manifest.json."
+  - title: "Tau Ceti"
+    id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: "Sobolev derivatives, isotopies, conformal and topological results, and Perron–Frobenius theory. Pinned in lake-manifest.json."
+  - title: "Li–Zhong QC formalization"
+    id: "https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/83cec765e1e18fc0d435e0f5535460c683ebc7a5"
+    relationship: "adapts"
+    note: "The main ported library for quasiconformal analysis, the Beltrami equation, modulus and finite-type Teichmüller geometry. See Donor/LiZhong and docs/PROVENANCE.md."
+  - title: "RiemannDynamics uniformisation"
+    id: "https://github.com/will1491/RiemannDynamics/tree/b3fa37cc0f18a23ea66b654ea3f73eb472129010"
+    relationship: "adapts"
+    note: "Selected uniformisation and supporting analytic modules, ported through the MCWD snapshot in Donor/MCWD."
+  - title: "Classification of multiply connected wandering domains (MCWD)"
+    id: "MCWDClassificationPalomar, source archive SHA-256 447945ec4c125bb4d3e22715a04e7b221ae55d7047decb766c5c8390c0f6953a"
+    relationship: "adapts"
+    note: "The source snapshot for the ported RiemannDynamics uniformisation, FunctionTheory and RMT4 modules in Donor/MCWD."
+  - title: "Absence of bounded-orbit wandering domains"
+    id: "BoundedWandering v1.9.0, commit 6e306deb8169e834e9cc6662160c70231a7e2a83"
+    relationship: "adapts"
+    note: "Local maps, singular values, regular-value coverings and punctured-disc cover classification. See Thurston/Donor and docs/PROVENANCE.md."
+  - title: "Eremenko–Lyubich constant formalisation"
+    id: "EremenkoLyubichConstant, via BoundedWandering commit 6e306deb8169e834e9cc6662160c70231a7e2a83"
+    relationship: "adapts"
+    note: "Exterior-cover and cyclic-cover classification. The adapted extract is in Thurston/Donor/ELC."
+  - title: "FunctionTheory"
+    id: "FunctionTheory, via MCWDClassificationPalomar source archive SHA-256 447945ec4c125bb4d3e22715a04e7b221ae55d7047decb766c5c8390c0f6953a"
+    relationship: "adapts"
+    note: "The Riemann-sphere atlas, holomorphic maps and a Riemann mapping interface, via Donor/MCWD."
+  - title: "Ray"
+    id: "https://github.com/girving/ray/tree/753f7131cf96f4651294de4398368abf136c34de"
+    relationship: "adapts"
+    note: "Geoffrey Irving's sphere atlas and manifold instance, through FunctionTheory/RiemannSphere/Basic.lean."
+  - title: "RMT4"
+    id: "https://github.com/will1491/RMT4/tree/7e092cd5e347a1ee01afb165dd6ab043082e0f4d"
+    relationship: "adapts"
+    note: "Winding and square-root proofs from the RMT4 port, via MCWD."
+  - title: "Jacobians"
+    id: "https://github.com/rkirov/jacobian-claude/tree/73212f7ef2bb46a7884710b18fe1e18b8509e3e5"
+    relationship: "adapts"
+    note: "Complex-surface, differential-form and meromorphic-function foundations, bundled through Li–Zhong."
+  - title: "Jordan Curve Theorem"
+    id: "https://github.com/epfl-lara/jordan-curve-theorem/tree/e442525a662e9e3beb8205b9fa1fc99509076ded"
+    relationship: "adapts"
+    note: "The Lean port of the HOL Light proof, bundled through Li–Zhong."
+  - title: "Conformally natural extension of homeomorphisms of the circle"
+    id: "DouadyEarleExt, via Li–Zhong commit 83cec765e1e18fc0d435e0f5535460c683ebc7a5"
+    relationship: "adapts"
+    note: "The Douady–Earle extension and its naturality. See Donor/LiZhong/DouadyEarle/PROVENANCE.md."
+  - title: "Classification of surfaces"
+    id: "https://github.com/mccorvie/classification-of-surfaces/tree/e3c7230fe78d7b056a415d9ecae6f77887046b32"
+    relationship: "adapts"
+    note: "Surface-classification material, bundled via LiZhongExternal/Classification."
+  - title: "Differential geometry"
+    id: "https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442"
+    relationship: "adapts"
+    note: "Differential-geometry lemmas, bundled via LiZhongExternal/DifferentialGeometry."
+  - title: "Fixed-point theorems in Lean 4"
+    id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838"
+    relationship: "adapts"
+    note: "Brouwer fixed-point material, bundled via LiZhongExternal/Harfe."
+  - title: "Invariance of domain (Mathlib PR 36770)"
+    id: "https://github.com/Xmask19/mathlib4/tree/230d75acb32d80e7d7c4f4cd028b139f3dc28be7"
+    relationship: "adapts"
+    note: "Kai Lam's invariance-of-domain development, bundled via LiZhongExternal/Topology."
+
+automation:
+  methods:
+    - method: "manual"
+      framework: "Mathematical direction and review"
+      prompting_notes: >-
+        Lasse Rempe directed the scope and reviewed the public Lean statements.
+    - method: "agent"
+      framework: "OpenAI Codex and Anthropic Claude"
+      tool_setup: "Lean proof development, porting, builds and axiom checks"
+    - method: "agent"
+      framework: "Microsoft Copilot"
+      tool_setup: "Reading review of the public Lean statements and classical assumptions"
+      prompting_notes: >-
+        Copilot reviewed the public statements, cited mathematical sources
+        and verification setup. Its reports flagged statement scope, lift
+        definitions, the marked geodesic approximation and Comparator's
+        treatment of definition holes.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Microsoft Copilot"
+  notes: >-
+    Copilot compared the challenge and classical assumptions with the
+    manuscript and made recommendations on mathematical scope and readability.
+    Lean compilation, proof audits and Comparator replay are separate checks.

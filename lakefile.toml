@@ -1,0 +1,90 @@
+name = "thurston"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+# Canonical Tau Ceti release for Lean v4.36.0; it pins Mathlib v4.36.0 (fc4f59e5).
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Thurston"
+globs = ["Thurston.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+# Li–Zhong QC library (commit 83cec765, Apache-2.0): only the import closure of
+# `LiZhongQC.Ch01.S10_AnalyticDefinition` (66 modules), converted to the module system and
+# ported to Lean v4.36.0. See docs/PROVENANCE.md and Donor/LiZhong/upstream-meta/.
+[[lean_lib]]
+name = "LiZhongQC"
+srcDir = "Donor/LiZhong"
+globs = ["LiZhongQC.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "JordanCurveTheorem"
+srcDir = "Donor/LiZhong"
+globs = ["JordanCurveTheorem.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+# Douady–Earle extension (vendored in the Li–Zhong archive, commit 83cec765, Apache-2.0;
+# upstream provenance in Donor/LiZhong/DouadyEarle/PROVENANCE.md). Ported to v4.36.0.
+[[lean_lib]]
+name = "DouadyEarle"
+srcDir = "Donor/LiZhong"
+globs = ["DouadyEarle.+"]
+
+# RiemannDynamics uniformisation (from the MCWD Palomar source, Lean 4.35.0-rc2; Apache-2.0),
+# only the import closure of `RiemannDynamics.Uniformization.HyperbolicSurface` beyond canonical
+# Tau Ceti. Ported to v4.36.0. See docs/PROVENANCE.md.
+[[lean_lib]]
+name = "RiemannDynamics"
+srcDir = "Donor/MCWD"
+globs = ["RiemannDynamics.+"]
+
+[[lean_lib]]
+name = "FunctionTheory"
+srcDir = "Donor/MCWD"
+globs = ["FunctionTheory.+"]
+
+[[lean_lib]]
+name = "RMT4"
+srcDir = "Donor/MCWD"
+globs = ["RMT4.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+
+# Tau Ceti modules from the MCWD snapshot that are absent from or incompatible with canonical
+# Tau Ceti v4.36.0, vendored under a renamed prefix to avoid module-name clashes.
+[[lean_lib]]
+name = "MCWDTauCeti"
+srcDir = "Donor/MCWD"
+globs = ["MCWDTauCeti.+"]
+
+# Li–Zhong ch. 6–9 closure (2026-11-26): Jacobians and LiZhongExternal (Brouwer, invariance of
+# domain, classification), vendored in the Li–Zhong archive (commit 83cec765). Upstream options.
+# See docs/PROVENANCE.md and docs/BRIDGE-PLAN.md.
+[[lean_lib]]
+name = "Jacobians"
+srcDir = "Donor/LiZhong"
+globs = ["Jacobians.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "LiZhongExternal"
+srcDir = "Donor/LiZhong"
+globs = ["LiZhongExternal.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "Challenge"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TranscendentalThurston.marked_thurston_exists",
+    "TranscendentalThurston.marked_thurston_rigidity",
+    "TranscendentalThurston.transcendental_thurston_exists",
+    "TranscendentalThurston.marked_thurston_exists_on_sphere",
+    "TranscendentalThurston.transcendental_thurston_exists_on_sphere",
+    "TranscendentalThurston.meromorphic_thurston",
+    "TranscendentalThurston.entire_thurston",
+    "TranscendentalThurston.rational_thurston"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
