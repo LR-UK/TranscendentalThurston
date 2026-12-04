@@ -25,3 +25,7 @@ This is a formalisation of the main results of the paper, with the exception of 
 In the **spherical case**, a number of the classical analytic statements have been verified in Lean, so the inputs required for the genus 0 case, and in particular the meromorphic, entire and rational theorems, is considerably smaller. However, these results are still **conditional**. [ClassicalSphereInputs.lean](Thurston/Challenge/ClassicalSphereInputs.lean)
 
 Lean checked all public theorem declarations. The repository includes a GitHub Actions workflow that builds the code, compares the public statements with the solution and checks the exported proofs. [Solution.lean](Solution.lean) · [Verification](docs/VERIFICATION.md)
+
+## License
+
+The Lean formalisation is licensed under [Apache 2.0](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for bundled dependencies. The manuscript retains its own license terms.

@@ -14,6 +14,7 @@ project:
   responsible_maintainers:
     - name: "Lasse Rempe"
       orcid: "0000-0001-8032-8580"
+  license: "Apache-2.0"
 
 classification:
   arxiv: ["math.CV", "math.DS"]
@@ -208,6 +209,17 @@ status:
     audit lists only the standard axioms allowed by the comparison workflow.
 
 related_formalizations:
+  - title: "Daniel van Strien, Lean 4 formalizations for the complex Thurston algorithm (v22)"
+    id: "https://github.com/van-strien/thurston-lean/tree/1df8faf1b46a85d1575a6dd5996e309ad1ba7377"
+    relationship: "related"
+    note: >-
+      Independent Apache-2.0 companion to Sebastian van Strien's preprint
+      (hexagon:2612.00333v1). It checks standalone lemmas and proves the
+      Wolff–Denjoy theorem and the matrix lemma from explicit Teichmüller
+      and covering inputs. Those inputs include density of weighted simple
+      closed curves and extremal-length duality.
+      The interactive proof map is at
+      https://huggingface.co/spaces/van-strien/thurston-proof-map.
   - title: "Mathlib"
     id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
     relationship: "builds-on"
