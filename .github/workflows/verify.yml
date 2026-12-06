@@ -23,4 +23,48 @@ jobs:
       - name: Install Bubblewrap
         run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - name: Compare statements and check proof exports
-        run: python3 scripts/verify-comparator.py
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          import threading
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          def snapshot():
+              print(f"\n[Comparator resources] {datetime.now(timezone.utc).isoformat()}", flush=True)
+              commands = (
+                  (["uptime"], None),
+                  (["free", "-h"], None),
+                  (["df", "-h", ".", "/tmp"], None),
+                  (["ps", "-eo", "pid,ppid,comm,pcpu,rss", "--sort=-rss"], 9),
+              )
+              for command, lines in commands:
+                  try:
+                      result = subprocess.run(command, capture_output=True, text=True, timeout=5, check=True)
+                      print("\n".join(result.stdout.splitlines()[:lines]), flush=True)
+                  except (OSError, subprocess.SubprocessError) as error:
+                      print(f"{command[0]} failed: {error}", flush=True)
+              try:
+                  for line in Path("/proc/vmstat").read_text().splitlines():
+                      if line.startswith("oom_kill "):
+                          print(f"Kernel {line}", flush=True)
+                          break
+              except OSError as error:
+                  print(f"Cannot read kernel counters: {error}", flush=True)
+
+          def monitor():
+              while not stop.wait(60):
+                  snapshot()
+
+          stop = threading.Event()
+          snapshot()
+          worker = threading.Thread(target=monitor)
+          worker.start()
+          try:
+              result = subprocess.run([sys.executable, "scripts/verify-comparator.py"])
+          finally:
+              stop.set()
+              worker.join()
+              snapshot()
+          sys.exit(result.returncode)
