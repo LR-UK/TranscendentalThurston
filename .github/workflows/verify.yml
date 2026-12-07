@@ -9,17 +9,68 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  build:
+    name: Build Lean modules
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
           use-mathlib-cache: true
       - name: Build the challenge and the solution
+        env:
+          LAKE_RESTORE_ARTIFACTS: "true"
         run: lake build Challenge Solution
+      - name: Archive the compiled Lake files
+        shell: bash
+        run: |
+          builds=(.lake/build)
+          for directory in .lake/packages/*/.lake/build; do
+            if [[ -d "$directory" ]]; then
+              builds+=("$directory")
+            fi
+          done
+          tar -cf - "${builds[@]}" | gzip -1 > "$RUNNER_TEMP/lean-build.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-build
+          path: ${{ runner.temp }}/lean-build.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+
+  verify:
+    name: Run Comparator
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Resolve the pinned dependencies
+        run: lake resolve-deps
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-build
+          path: ${{ runner.temp }}
+      - name: Restore the compiled Lake files
+        shell: bash
+        run: |
+          tar -xzf "$RUNNER_TEMP/lean-build.tar.gz"
+          test -s .lake/build/lib/lean/Challenge.olean
+          test -s .lake/build/lib/lean/Solution.olean
+          rm "$RUNNER_TEMP/lean-build.tar.gz"
       - name: Install Bubblewrap
         run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - name: Compare statements and check proof exports
