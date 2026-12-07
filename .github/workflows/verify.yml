@@ -13,10 +13,18 @@ jobs:
     name: Build Lean modules
     runs-on: ubuntu-22.04
     timeout-minutes: 360
+    outputs:
+      theorems: ${{ steps.theorems.outputs.names }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: List the theorems to verify
+        id: theorems
+        shell: bash
+        run: |
+          names="$(python3 scripts/verify-comparator.py --list-theorems)"
+          printf 'names=%s\n' "$names" >> "$GITHUB_OUTPUT"
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -45,10 +53,15 @@ jobs:
           retention-days: 7
 
   verify:
-    name: Run Comparator
+    name: Verify ${{ matrix.theorem }}
     needs: build
     runs-on: ubuntu-22.04
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        theorem: ${{ fromJSON(needs.build.outputs.theorems) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,7 +88,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - name: Compare statements and check proof exports
         shell: python
+        env:
+          VERIFY_THEOREM: ${{ matrix.theorem }}
         run: |
+          import os
           import subprocess
           import sys
           import threading
@@ -113,7 +129,10 @@ jobs:
           worker = threading.Thread(target=monitor)
           worker.start()
           try:
-              result = subprocess.run([sys.executable, "scripts/verify-comparator.py"])
+              result = subprocess.run([
+                  sys.executable, "scripts/verify-comparator.py",
+                  "--theorem", os.environ["VERIFY_THEOREM"],
+              ])
           finally:
               stop.set()
               worker.join()
